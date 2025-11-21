@@ -150,7 +150,6 @@
 
         /* --- PROFILE (テキストのみのレイアウト) --- */
         .profile-wrapper {
-            /* 写真がなくなり、文章が中央に集まるように調整 */
             max-width: 800px; 
             margin: 0 auto;
             background: #111;
@@ -193,6 +192,44 @@
             color: #ddd;
             padding-left: 15px;
             border-left: 3px solid var(--gold);
+        }
+        
+        /* --- PRICE --- */
+        .price-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .price-card {
+            background: #111;
+            padding: 40px 30px;
+            width: 250px;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-main);
+            margin-top: 10px;
+        }
+        
+        .price-note {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.9rem;
         }
 
         /* --- YouTube --- */
@@ -328,6 +365,8 @@
             .hero-content h1 { font-size: 2.5rem; }
             .profile-wrapper, .contact-wrapper { flex-direction: column; }
             .line-area, .form-area { padding: 30px; }
+            .price-wrapper { flex-direction: column; }
+            .price-card { width: 100%; }
         }
     </style>
 </head>
@@ -339,6 +378,7 @@
             <ul>
                 <li><a href="#home">HOME</a></li>
                 <li><a href="#profile">PROFILE</a></li>
+                <li><a href="#price">PRICE</a></li>
                 <li><a href="#youtube">MEDIA</a></li>
                 <li><a href="#contact">CONTACT</a></li>
             </ul>
@@ -369,8 +409,6 @@
                     世界標準的技術與洗練的戰略。<br>
                     中日雙語教學，將您的網球體驗提升至全新境界。<br>
                     深受追求卓越的富裕層與企業高管信賴。
-                </p>
-                <span class="cn">
                 </span>
             </div>
         </div>
@@ -386,23 +424,48 @@
                 <div class="profile-desc">
                     <p>
                         日本生まれ、台湾国籍。大分県出身。<br>
-                        品川プリンスホテル（高輪テニススクール）や台北テニススクールなどでヘッドコーチを歴任。
+                        **台北テニススクール**などでヘッドコーチを歴任。**台湾での豊富な指導経験**を活かし、結果にコミットする指導を提供します。
                     </p>
                     <p>
                         初心者の方からプロ志向のジュニア、そして富裕層の方々まで。「勝てるメンタル」と「戦略」を、日中バイリンガルで指導いたします。
                     </p>
                     <span class="cn">
-                        出生於日本，拥有台灣國籍。曾任品川王子大飯店及台北網球學校總教練。
+                        出生於日本，拥有台灣國籍。曾任**台北網球學校**總教練。
                         為初學者至職業選手、以及高端商務人士提供量身定制的專業課程。
                     </span>
 
                     <ul class="career-list">
-                        <li>Head Coach at Shinagawa Prince Hotel (Takanawa)</li>
+                        <li>元 台北テニススクール ヘッドコーチ</li>
                         <li>National Tournament TOMAS CUP U16 Best 16</li>
                         <li>Oita Prefecture U18 Doubles Runner-up</li>
                     </ul>
                 </div>
             </div>
+        </div>
+    </section>
+    
+    <section id="price" style="background-color: #1a1a1a;">
+        <div class="container">
+            <h2 class="section-title">PRICE</h2>
+            
+            <div class="price-wrapper">
+                <div class="price-card">
+                    <h3>1 HOUR PRIVATE</h3>
+                    <span class="cn">一小時私人課程</span>
+                    <div class="price-amount">¥20,000</div>
+                </div>
+                
+                <div class="price-card" style="border-top-color:#e0c075;">
+                    <h3>2 HOURS PRIVATE</h3>
+                    <span class="cn">兩小時私人課程</span>
+                    <div class="price-amount">¥30,000</div>
+                </div>
+            </div>
+            
+            <p class="price-note">
+                ※上記料金の他に、別途コート代および交通費を頂戴いたします。<br>
+                <span class="cn">※費用不含場地費和交通費。</span>
+            </p>
         </div>
     </section>
 
