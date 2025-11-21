@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIUMING MIZUNO | Global Private Tennis Tokyo</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Noto+Sans+SC:wght@300;400&family=Noto+Serif+JP:wght@300;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 基本設定 --- */
+        :root {
+            --bg-color: #0d0d0d;      /* リッチブラック */
+            --text-main: #f5f5f5;     /* オフホワイト */
+            --text-sub: #a0a0a0;      /* グレー */
+            --gold: #c5a059;          /* シャンパンゴールド */
+            --gold-hover: #e0c075;
+            --line-green: #06c755;    /* LINEカラー */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Noto Serif JP', serif;
+            margin: 0;
+            line-height: 1.9;
+            letter-spacing: 0.08em;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', 'Noto Serif JP', serif;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* 中国語用スタイル */
+        .cn {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text-sub);
+            display: block;
+            font-size: 0.85em;
+            margin-top: 8px;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        a { text-decoration: none; transition: 0.4s ease; color: inherit; }
+        ul { list-style: none; padding: 0; }
+        img { max-width: 100%; height: auto; }
+
+        /* --- レイアウト --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0));
+            box-sizing: border-box;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        nav ul { display: flex; gap: 40px; }
+        nav a { font-size: 0.9rem; color: var(--text-main); }
+        nav a:hover { color: var(--gold); }
+        
+        @media(max-width: 768px) {
+            header { padding: 15px 20px; }
+            nav { display: none; }
+        }
+
+        /* --- ヒーローセクション --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1554068865-24cecd4e34b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold);
+            color: #000;
+        }
+
+        /* --- セクション共通 --- */
+        section { padding: 120px 0; }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 80px;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- HOME (Concept) --- */
+        .concept { background-color: #141414; }
+        
+        .concept-text {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- PROFILE (テキストのみのレイアウト) --- */
+        .profile-wrapper {
+            /* 写真がなくなり、文章が中央に集まるように調整 */
+            max-width: 800px; 
+            margin: 0 auto;
+            background: #111;
+            padding: 50px;
+            border: 1px solid #222;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            display: block;
+        }
+
+        .profile-jp-name {
+            font-size: 1rem;
+            color: var(--text-sub);
+            margin-left: 15px;
+            font-family: 'Noto Serif JP', serif;
+        }
+
+        .profile-desc {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            line-height: 2;
+        }
+
+        .career-list {
+            margin-top: 30px;
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+        }
+        
+        .career-list li {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #ddd;
+            padding-left: 15px;
+            border-left: 3px solid var(--gold);
+        }
+
+        /* --- YouTube --- */
+        .youtube-section {
+            text-align: center;
+            background: linear-gradient(45deg, #000, #1a1a1a);
+        }
+
+        .yt-link-card {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            border: 1px solid #333;
+            background: rgba(255,255,255,0.02);
+            transition: 0.4s;
+        }
+
+        .yt-link-card:hover {
+            border-color: #ff0000;
+            background: rgba(255,0,0,0.05);
+        }
+
+        .yt-icon {
+            font-size: 4rem;
+            color: #ff0000;
+            margin-bottom: 20px;
+        }
+
+        /* --- Contact --- */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            justify-content: center;
+        }
+
+        .line-area {
+            flex: 1;
+            min-width: 300px;
+            background: #1a1a1a;
+            padding: 50px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .line-btn {
+            background-color: var(--line-green);
+            color: #fff;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px rgba(6, 199, 85, 0.3);
+        }
+
+        .line-btn:hover { background-color: var(--gold-hover); }
+
+        .line-id {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            display: block;
+            margin-top: 10px;
+            border-bottom: 1px solid var(--gold);
+            display: inline-block;
+        }
+
+        .form-area {
+            flex: 1.5;
+            min-width: 300px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group { text-align: left; }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #444;
+            padding: 15px 0;
+            color: #fff;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: var(--gold);
+        }
+
+        .submit-btn {
+            background-color: var(--gold);
+            color: #000;
+            border: none;
+            padding: 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            letter-spacing: 0.1em;
+        }
+
+        .submit-btn:hover { background-color: var(--gold-hover); }
+
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .profile-wrapper, .contact-wrapper { flex-direction: column; }
+            .line-area, .form-area { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LIUMING MIZUNO</div>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#profile">PROFILE</a></li>
+                <li><a href="#youtube">MEDIA</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="home" class="hero">
+        <div class="container hero-content">
+            <h1>PRIVATE TENNIS LESSON<br>TOKYO</h1>
+            <p>
+                選ばれた方のための、至高のプライベートレッスン<br>
+                <span class="cn">為少數精英量身打造的頂級私人網球課程</span>
+            </p>
+            <a href="#contact" class="btn-gold">RESERVE / 預約</a>
+        </div>
+    </div>
+
+    <section class="concept">
+        <div class="container">
+            <h2 class="section-title">HOME</h2>
+            <div class="concept-text">
+                <p>
+                    世界基準の技術と、洗練された戦略。<br>
+                    日中バイリンガルの指導で、あなたのテニスライフを新たな次元へ。<br>
+                    本物を知る富裕層・エグゼクティブに選ばれています。
+                </p>
+                <span class="cn">
+                    世界標準的技術與洗練的戰略。<br>
+                    中日雙語教學，將您的網球體驗提升至全新境界。<br>
+                    深受追求卓越的富裕層與企業高管信賴。
+                </p>
+                <span class="cn">
+                    （ビジネスエグゼクティブ向け記述は削除済み）
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile">
+        <div class="container">
+            <h2 class="section-title">PROFILE</h2>
+            <div class="profile-wrapper">
+                
+                <div class="profile-name">LIUMING MIZUNO<span class="profile-jp-name">水野 リューミン</span></div>
+                
+                <div class="profile-desc">
+                    <p>
+                        日本生まれ、台湾国籍。大分県出身。<br>
+                        品川プリンスホテル（高輪テニススクール）や台北テニススクールなどでヘッドコーチを歴任。
+                    </p>
+                    <p>
+                        初心者の方からプロ志向のジュニア、そして富裕層の方々まで。「勝てるメンタル」と「戦略」を、日中バイリンガルで指導いたします。
+                    </p>
+                    <span class="cn">
+                        出生於日本，拥有台灣國籍。曾任品川王子大飯店及台北網球學校總教練。
+                        為初學者至職業選手、以及高端商務人士提供量身定制的專業課程。
+                    </span>
+
+                    <ul class="career-list">
+                        <li>Head Coach at Shinagawa Prince Hotel (Takanawa)</li>
+                        <li>National Tournament TOMAS CUP U16 Best 16</li>
+                        <li>Oita Prefecture U18 Doubles Runner-up</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="youtube" class="youtube-section">
+        <div class="container">
+            <h2 class="section-title">MEDIA</h2>
+            <a href="https://www.youtube.com/@%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%9F%E3%83%B3%E3%83%86%E3%83%8B%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%96" target="_blank" class="yt-link-card">
+                <i class="fab fa-youtube yt-icon"></i>
+                <h3>RYUMIN TENNIS CLUB</h3>
+                <p>公式YouTubeチャンネルはこちら<br><span class="cn">點擊觀看官方 YouTube 頻道</span></p>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">CONTACT</h2>
+            <p style="text-align: center; margin-bottom: 60px; color: #888;">
+                ご予約・ご相談は、LINEまたは専用フォームより承ります。<br>
+                <span class="cn">請通過 LINE 或下方表格進行預約與咨詢。</span>
+            </p>
+
+            <div class="contact-wrapper">
+                
+                <div class="line-area">
+                    <h3 style="color: var(--text-main); margin-bottom: 20px;">LINE OFFICIAL</h3>
+                    <p>スムーズな日程調整が可能です。<br><span class="cn">推薦使用 LINE 進行快速聯絡。</span></p>
+                    
+                    <a href="https://line.me/ti/p/~tennis07201" target="_blank" class="line-btn">
+                        <i class="fab fa-line" style="font-size: 1.5em;"></i>
+                        LINEで問い合わせる
+                    </a>
+                    
+                    <div style="margin-top: 20px;">
+                        <small>ID Search / ID 搜尋:</small><br>
+                        <span class="line-id">tennis07201</span>
+                    </div>
+                </div>
+
+                <div class="form-area">
+                    <form action="https://formsubmit.co/liuming.privatetennisclub@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="【HPより問い合わせ】新規レッスンのご相談">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" value="https://www.privatetennislessontokyo.com/thanks.html">
+
+                        <div class="form-group">
+                            <label>お名前 / Name / 姓名</label>
+                            <input type="text" name="name" required placeholder="水野 太郎">
+                        </div>
+
+                        <div class="form-group">
+                            <label>メールアドレス / Email / 電子郵件</label>
+                            <input type="email" name="email" required placeholder="example@gmail.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>電話番号 / Phone / 電話號碼</label>
+                            <input type="tel" name="phone" placeholder="090-1234-5678">
+                        </div>
+
+                        <div class="form-group">
+                            <label>メッセージ / Message / 留言内容</label>
+                            <textarea name="message" rows="5" required placeholder="ご希望の日時や現在のレベルをご記入ください"></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">SEND MESSAGE / 送信</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 LIUMING MIZUNO. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
